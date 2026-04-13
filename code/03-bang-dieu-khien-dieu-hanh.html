@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Executive Architect | Hệ thống Quản lý Đơn hàng</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-dim": "#465468",
+                    "surface-tint": "#4955b3",
+                    "surface-bright": "#f8f9ff",
+                    "on-primary-fixed-variant": "#4652b0",
+                    "on-surface-variant": "#26619d",
+                    "on-primary": "#f9f6ff",
+                    "tertiary-container": "#d1ddfa",
+                    "surface-container-low": "#eff4ff",
+                    "on-secondary-fixed": "#324053",
+                    "on-primary-container": "#3b48a6",
+                    "surface-container": "#e5eeff",
+                    "secondary-fixed": "#d5e3fc",
+                    "outline": "#477dbb",
+                    "primary-fixed": "#dfe0ff",
+                    "error": "#9e3f4e",
+                    "on-tertiary-container": "#434e66",
+                    "tertiary": "#535f78",
+                    "on-tertiary-fixed-variant": "#4c5870",
+                    "surface-container-highest": "#d2e4ff",
+                    "on-tertiary-fixed": "#303c53",
+                    "on-secondary-fixed-variant": "#4e5c71",
+                    "on-tertiary": "#f8f8ff",
+                    "secondary": "#526074",
+                    "primary-container": "#dfe0ff",
+                    "surface-dim": "#c4dcff",
+                    "outline-variant": "#81b5f6",
+                    "tertiary-fixed-dim": "#c3cfeb",
+                    "on-error-container": "#782232",
+                    "on-background": "#00345e",
+                    "primary-fixed-dim": "#cdd1ff",
+                    "tertiary-fixed": "#d1ddfa",
+                    "inverse-on-surface": "#8e9eb7",
+                    "primary-dim": "#3c49a7",
+                    "tertiary-dim": "#47536b",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-variant": "#d2e4ff",
+                    "on-error": "#fff7f7",
+                    "error-container": "#ff8b9a",
+                    "background": "#f8f9ff",
+                    "surface-container-high": "#dce9ff",
+                    "on-primary-fixed": "#273492",
+                    "error-dim": "#4f0116",
+                    "inverse-surface": "#000f21",
+                    "secondary-fixed-dim": "#c7d5ed",
+                    "secondary-container": "#d5e3fc",
+                    "primary": "#4955b3",
+                    "inverse-primary": "#8c99fc",
+                    "surface": "#f8f9ff",
+                    "on-secondary-container": "#455367",
+                    "on-surface": "#00345e",
+                    "on-secondary": "#f8f8ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-shift { transition: background-color 0.2s ease; }
+        .backdrop-blur-md { backdrop-filter: blur(12px); }
+    </style>
+</head>
+<body class="bg-background text-on-surface flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-full py-6 bg-indigo-50 dark:bg-slate-900 h-screen w-64 border-r-0 fixed left-0 top-0 z-50">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+<div>
+<h1 class="text-xl font-bold text-indigo-900 dark:text-indigo-100 leading-none">Executive Architect</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-semibold mt-1">Hệ thống OMS</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<!-- Dashboard Active -->
+<a class="flex items-center gap-3 px-3 py-2 text-indigo-700 dark:text-indigo-300 font-bold border-r-4 border-indigo-600 bg-indigo-100/50 transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-sans text-sm font-medium tracking-tight">Bảng điều khiển</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-500 hover:bg-indigo-100/50 dark:hover:bg-slate-800 transition-colors group" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-sans text-sm font-medium tracking-tight">Đơn hàng</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-500 hover:bg-indigo-100/50 dark:hover:bg-slate-800 transition-colors group" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-sans text-sm font-medium tracking-tight">Khách hàng</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-500 hover:bg-indigo-100/50 dark:hover:bg-slate-800 transition-colors group" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-sans text-sm font-medium tracking-tight">Sản phẩm</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-500 hover:bg-indigo-100/50 dark:hover:bg-slate-800 transition-colors group" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-sans text-sm font-medium tracking-tight">Báo cáo</span>
+</a>
+</nav>
+<div class="px-4 mt-auto space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-500 hover:bg-indigo-100/50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-sans text-sm font-medium tracking-tight">Cài đặt</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-500 hover:bg-indigo-100/50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-sans text-sm font-medium tracking-tight">Hỗ trợ</span>
+</a>
+</div>
+</aside>
+<main class="flex-1 md:ml-64 min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-8 w-full border-b border-indigo-50/50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md h-16 sticky top-0 z-40 shadow-sm shadow-indigo-900/5">
+<div class="flex items-center gap-8">
+<span class="text-lg font-black text-indigo-900 dark:text-indigo-50">Quản lý Đơn hàng</span>
+<div class="hidden lg:flex items-center bg-surface-container-low px-4 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-64 placeholder:text-on-surface-variant/60" placeholder="Tìm kiếm đơn hàng, khách hàng..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<a class="text-indigo-700 dark:text-indigo-300 border-b-2 border-indigo-600 pb-1 font-sans text-sm tracking-tight opacity-80 hover:opacity-100 transition-all" href="#">Chỉ thị</a>
+<a class="text-slate-500 dark:text-slate-400 font-sans text-sm tracking-tight hover:text-indigo-600 transition-all" href="#">Phân tích</a>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden ml-2 border border-outline-variant/20">
+<img alt="Administrator Profile" class="w-full h-full object-cover" data-alt="professional portrait of a male executive in a navy blazer against a minimalist clean grey background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdPzVtG-pbTsfAUrsyEPl2XYnphbOkmVe1m2WMDowmErWT5QNqMsBGcWaJtYrhReHGFye-3Hh3_ehEJKsJN7sKa6bjwqrg2KPZPK2En3gpQqY7F5tseulGkNh8j_BDuBx9fVVsj5QZZ7D_Wqm_wJWwLDSZfHqwcSLIgz6gxEMPx2NWKeNiann_z6Apej5gMfF551CAT-oBLM3RVntAN9gCPIRytgePxKzDbOnuy9BcUj-5hWnaOHsGmvDEpyQGkm6ObIWSFntxDSU"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="p-8 max-w-7xl mx-auto w-full">
+<div class="flex justify-between items-end mb-10">
+<div>
+<h2 class="text-on-surface font-bold text-3xl tracking-tight mb-1">Tổng quan điều hành</h2>
+<p class="text-on-surface-variant font-medium">Theo dõi hiệu suất hệ thống cho Chu kỳ Q3.</p>
+</div>
+<button class="bg-gradient-to-br from-primary to-primary-dim text-on-primary px-6 py-2.5 rounded-xl font-semibold flex items-center gap-2 shadow-lg shadow-indigo-200 transition-transform active:scale-95 duration-150">
+<span class="material-symbols-outlined text-xl">add</span>
+<span>Đơn hàng mới</span>
+</button>
+</div>
+<!-- Bento Grid Metrics -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="p-2 bg-indigo-50 rounded-lg">
+<span class="material-symbols-outlined text-primary">shopping_bag</span>
+</div>
+<span class="text-emerald-600 text-xs font-bold bg-emerald-50 px-2 py-1 rounded-full">+12.4%</span>
+</div>
+<div class="text-on-surface-variant text-sm font-medium mb-1">Tổng đơn hàng</div>
+<div class="text-2xl font-black text-on-surface tracking-tight">12,842</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="p-2 bg-indigo-50 rounded-lg">
+<span class="material-symbols-outlined text-primary">group</span>
+</div>
+<span class="text-indigo-600 text-xs font-bold bg-indigo-50 px-2 py-1 rounded-full">+4.2%</span>
+</div>
+<div class="text-on-surface-variant text-sm font-medium mb-1">Khách hàng hoạt động</div>
+<div class="text-2xl font-black text-on-surface tracking-tight">3,120</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="p-2 bg-indigo-50 rounded-lg">
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<span class="text-emerald-600 text-xs font-bold bg-emerald-50 px-2 py-1 rounded-full">+18.1%</span>
+</div>
+<div class="text-on-surface-variant text-sm font-medium mb-1">Doanh thu</div>
+<div class="text-2xl font-black text-on-surface tracking-tight">$428,190.00</div>
+</div>
+</div>
+<!-- Main Work Section -->
+<div class="flex flex-col lg:flex-row gap-8">
+<!-- Recent Orders Table -->
+<div class="flex-[2] bg-surface-container-lowest rounded-xl border border-outline-variant/10 shadow-sm overflow-hidden">
+<div class="p-6 border-b border-surface-container-low flex justify-between items-center bg-surface-container-low/30">
+<h3 class="font-bold text-on-surface tracking-tight">Đơn hàng gần đây</h3>
+<button class="text-sm font-bold text-primary hover:underline">Xem tất cả</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-on-surface-variant uppercase text-[10px] font-black tracking-widest">
+<tr>
+<th class="px-6 py-4">Mã đơn hàng</th>
+<th class="px-6 py-4">Khách hàng</th>
+<th class="px-6 py-4">Số tiền</th>
+<th class="px-6 py-4">Trạng thái</th>
+<th class="px-6 py-4"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<tr class="hover:bg-surface-container-low/20 transition-colors">
+<td class="px-6 py-4 text-sm font-bold text-on-surface">ORD-8921</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Acme Corp. Ltd</td>
+<td class="px-6 py-4 text-sm font-medium text-on-surface">$12,450.00</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-tertiary-container text-on-tertiary-container text-[10px] font-bold rounded-full">ĐÃ GIAO</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-on-surface-variant/50 hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/20 transition-colors">
+<td class="px-6 py-4 text-sm font-bold text-on-surface">ORD-8922</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Global Logistics</td>
+<td class="px-6 py-4 text-sm font-medium text-on-surface">$8,120.00</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-indigo-100 text-indigo-700 text-[10px] font-bold rounded-full">ĐANG XỬ LÝ</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-on-surface-variant/50 hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/20 transition-colors">
+<td class="px-6 py-4 text-sm font-bold text-on-surface">ORD-8923</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">TechNova Solutions</td>
+<td class="px-6 py-4 text-sm font-medium text-on-surface">$24,900.00</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-emerald-100 text-emerald-700 text-[10px] font-bold rounded-full">HOÀN TẤT</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-on-surface-variant/50 hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/20 transition-colors">
+<td class="px-6 py-4 text-sm font-bold text-on-surface">ORD-8924</td>
+<td class="px-6 py-4 text-sm text-on-surface-variant">Orbit Media</td>
+<td class="px-6 py-4 text-sm font-medium text-on-surface">$4,500.00</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-error-container text-on-error-container text-[10px] font-bold rounded-full">CHỜ XỬ LÝ</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="material-symbols-outlined text-on-surface-variant/50 hover:text-primary transition-colors">more_vert</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right Rail Utility -->
+<div class="flex-1 space-y-6">
+<!-- Performance Chart Placeholder -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 shadow-sm h-64 flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-bold text-on-surface text-sm tracking-tight">Tỉ lệ hoàn tất</h3>
+<span class="material-symbols-outlined text-on-surface-variant">more_horiz</span>
+</div>
+<div class="flex-1 flex items-end gap-2 px-2">
+<div class="flex-1 bg-surface-container-low rounded-t-sm h-[40%]"></div>
+<div class="flex-1 bg-surface-container-low rounded-t-sm h-[65%]"></div>
+<div class="flex-1 bg-surface-container-low rounded-t-sm h-[55%]"></div>
+<div class="flex-1 bg-primary rounded-t-sm h-[85%] shadow-md"></div>
+<div class="flex-1 bg-surface-container-low rounded-t-sm h-[70%]"></div>
+<div class="flex-1 bg-surface-container-low rounded-t-sm h-[90%]"></div>
+<div class="flex-1 bg-surface-container-low rounded-t-sm h-[60%]"></div>
+</div>
+<div class="mt-4 flex justify-between text-[10px] font-black text-on-surface-variant tracking-widest">
+<span>THỨ 2</span>
+<span>THỨ 3</span>
+<span>THỨ 4</span>
+<span class="text-primary">THỨ 5</span>
+<span>THỨ 6</span>
+<span>THỨ 7</span>
+<span>CN</span>
+</div>
+</div>
+<!-- Quick Actions -->
+<div class="bg-indigo-900 text-white p-6 rounded-xl shadow-xl relative overflow-hidden group">
+<div class="relative z-10">
+<h3 class="font-bold text-lg mb-2">Tự động hóa hoàn tất</h3>
+<p class="text-xs text-indigo-200 mb-6 leading-relaxed">Kết nối ERP của bạn để tự động đồng bộ hóa đơn hàng trên tất cả các nút phân phối.</p>
+<button class="bg-white/10 hover:bg-white/20 backdrop-blur-sm px-4 py-2 rounded-lg text-sm font-bold transition-colors">Cấu hình API</button>
+</div>
+<div class="absolute -right-8 -bottom-8 opacity-20 transform group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">auto_mode</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Mobile Nav Bar (Bottom) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white/90 backdrop-blur-lg border-t border-indigo-50/50 flex justify-around items-center h-16 px-4 z-50">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-bold">Bảng điều khiển</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="text-[10px] font-medium">Đơn hàng</span>
+</button>
+<button class="w-12 h-12 bg-primary rounded-full -mt-8 shadow-lg shadow-indigo-300 flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-medium">Khách hàng</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Cài đặt</span>
+</button>
+</nav>
+</body></html>
